@@ -16,12 +16,12 @@
         creates: /usr/local/bin/helm
 
     - name: Add Bitnami's chart repository.
-      community.kubernetes.helm_repository:
+      kubernetes.core.helm_repository:
         name: bitnami
         repo_url: "https://charts.bitnami.com/bitnami"
 
     - name: Install phpMyAdmin with Helm.
-      community.kubernetes.helm:
+      kubernetes.core.helm:
         name: phpmyadmin
         chart_ref: bitnami/phpmyadmin
         release_namespace: default
@@ -31,11 +31,11 @@
 
     - name: Ensure K8s module dependencies are installed.
       pip:
-        name: openshift
+        name: kubernetes
         state: present
 
     - name: Get the details of the phpmyadmin Service.
-      community.kubernetes.k8s:
+      kubernetes.core.k8s:
         api_version: v1
         kind: Service
         name: phpmyadmin

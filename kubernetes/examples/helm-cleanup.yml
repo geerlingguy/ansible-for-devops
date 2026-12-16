@@ -4,7 +4,7 @@
 
   tasks:
     - name: Remove phpMyAdmin with Helm.
-      community.kubernetes.helm:
+      kubernetes.core.helm:
         name: phpmyadmin
         chart_ref: bitnami/phpmyadmin
         release_namespace: default
