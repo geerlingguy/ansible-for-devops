@@ -8,9 +8,9 @@
         name: python-pip
         state: present
 
-    - name: Ensure OpenShift client is installed.
+    - name: Ensure the Kubernetes Python client is installed.
       pip:
-        name: openshift
+        name: kubernetes
         state: present
 
   tasks:
