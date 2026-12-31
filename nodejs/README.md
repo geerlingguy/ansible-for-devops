@@ -12,9 +12,9 @@ It should take 5-10 minutes to build or rebuild the VM from scratch on a decent 
 
 ## Quick Start Guide
 
-### 1 - Install dependencies (VirtualBox, Vagrant, Ansible)
+### 1 - Install dependencies (KVM/libvirt, Vagrant, Ansible)
 
-  1. Download and install [VirtualBox](https://www.virtualbox.org/wiki/Downloads).
+  1. Install KVM/libvirt and the vagrant-libvirt plugin on a Fedora host (see "Running on Fedora with KVM" in the repository root README).
   2. Download and install [Vagrant](http://www.vagrantup.com/downloads.html).
   3. [Mac/Linux only] Install [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html).
 
@@ -36,7 +36,7 @@ Note: *If there are any errors during the course of running `vagrant up`, and it
 ## Notes
 
   - To shut down the virtual machine, enter `vagrant halt` in the Terminal in the same folder that has the `Vagrantfile`. To destroy it completely (if you want to save a little disk space, or want to rebuild it from scratch with `vagrant up` again), type in `vagrant destroy`.
-  - Find out more about local development with Vagrant + VirtualBox + Ansible in this presentation: [Local Development Environments - Vagrant, VirtualBox and Ansible](http://www.slideshare.net/geerlingguy/local-development-on-virtual-machines-vagrant-virtualbox-and-ansible).
+  - Find out more about local development with Vagrant + KVM/libvirt + Ansible in this presentation: [Local Development Environments - Vagrant, VirtualBox and Ansible](http://www.slideshare.net/geerlingguy/local-development-on-virtual-machines-vagrant-virtualbox-and-ansible).
   - Learn about how Ansible can accelerate your ability to innovate and manage your infrastructure by reading [Ansible for DevOps](https://www.ansiblefordevops.com/).
 
 ## About the Author

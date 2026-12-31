@@ -1,69 +1,68 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+
 Vagrant.configure("2") do |config|
   # Base VM OS configuration.
-  config.vm.box = "geerlingguy/centos7"
+  config.vm.box = "generic/centos7"
   config.ssh.insert_key = false
   config.vm.synced_folder '.', '/vagrant', disabled: true
 
-  # General VirtualBox VM configuration.
-  config.vm.provider :virtualbox do |v|
-    v.memory = 512
-    v.cpus = 1
-    v.linked_clone = true
-    v.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
-    v.customize ["modifyvm", :id, "--ioapic", "on"]
+  # General KVM/libvirt VM configuration.
+  config.vm.provider :libvirt do |lv|
+    lv.memory = 512
+    lv.cpus = 1
   end
 
   # Varnish.
   config.vm.define "varnish" do |varnish|
     varnish.vm.hostname = "varnish.test"
-    varnish.vm.network "private_network", ip: "192.168.56.2"
+    varnish.vm.network "private_network", ip: "192.168.56.2", libvirt__network_name: "ansible-for-devops-net"
   end
 
   # Apache.
   config.vm.define "www1" do |www1|
     www1.vm.hostname = "www1.test"
-    www1.vm.network "private_network", ip: "192.168.56.3"
+    www1.vm.network "private_network", ip: "192.168.56.3", libvirt__network_name: "ansible-for-devops-net"
 
     www1.vm.provision "shell",
       inline: "sudo yum update -y"
 
-    www1.vm.provider :virtualbox do |v|
-      v.customize ["modifyvm", :id, "--memory", 512]
+    www1.vm.provider :libvirt do |lv|
+      lv.memory = 512
     end
   end
 
   # Apache.
   config.vm.define "www2" do |www2|
     www2.vm.hostname = "www2.test"
-    www2.vm.network "private_network", ip: "192.168.56.4"
+    www2.vm.network "private_network", ip: "192.168.56.4", libvirt__network_name: "ansible-for-devops-net"
 
     www2.vm.provision "shell",
       inline: "sudo yum update -y"
 
-    www2.vm.provider :virtualbox do |v|
-      v.customize ["modifyvm", :id, "--memory", 512]
+    www2.vm.provider :libvirt do |lv|
+      lv.memory = 512
     end
   end
 
   # MySQL.
   config.vm.define "db1" do |db1|
     db1.vm.hostname = "db1.test"
-    db1.vm.network "private_network", ip: "192.168.56.5"
+    db1.vm.network "private_network", ip: "192.168.56.5", libvirt__network_name: "ansible-for-devops-net"
   end
 
   # MySQL.
   config.vm.define "db2" do |db2|
     db2.vm.hostname = "db2.test"
-    db2.vm.network "private_network", ip: "192.168.56.6"
+    db2.vm.network "private_network", ip: "192.168.56.6", libvirt__network_name: "ansible-for-devops-net"
   end
 
   # Memcached.
   config.vm.define "memcached" do |memcached|
     memcached.vm.hostname = "memcached.test"
-    memcached.vm.network "private_network", ip: "192.168.56.7"
+    memcached.vm.network "private_network", ip: "192.168.56.7", libvirt__network_name: "ansible-for-devops-net"
 
     # Run Ansible provisioner once for all VMs at the end.
     memcached.vm.provision "ansible" do |ansible|

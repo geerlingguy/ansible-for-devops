@@ -3,15 +3,15 @@
 
 VAGRANTFILE_API_VERSION = "2"
 
-Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
-  config.vm.box = "geerlingguy/debian9"
-  config.ssh.insert_key = false
-  config.vm.provider "virtualbox"
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 
-  config.vm.provider :virtualbox do |v|
-    v.memory = 1536
-    v.cpus = 1
-    v.linked_clone = true
+Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+  config.vm.box = "generic/debian9"
+  config.ssh.insert_key = false
+
+  config.vm.provider :libvirt do |lv|
+    lv.memory = 1536
+    lv.cpus = 1
   end
 
   # Define three VMs with static private IP addresses.
@@ -25,7 +25,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   boxes.each do |opts|
     config.vm.define opts[:name] do |config|
       config.vm.hostname = opts[:name] + ".k8s.test"
-      config.vm.network "private_network", ip: opts[:ip]
+      config.vm.network "private_network", ip: opts[:ip], libvirt__network_name: "ansible-for-devops-net"
 
       # Provision all the VMs using Ansible after last VM is up.
       if opts[:name] == "node2"

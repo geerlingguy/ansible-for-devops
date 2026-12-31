@@ -1,8 +1,15 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+
 Vagrant.configure("2") do |config|
-  config.vm.box = "geerlingguy/rockylinux8"
+  config.vm.box = "generic/rocky8"
+  config.vm.provider :libvirt do |lv|
+    lv.memory = 512
+    lv.cpus = 1
+  end
+
 
   # Provisioning configuration for Ansible.
   config.vm.provision "ansible" do |ansible|

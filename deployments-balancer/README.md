@@ -16,7 +16,7 @@ The infrastructure is fairly simple, with the following structure:
 
 ## Building the VMs
 
-  1. Download and install [VirtualBox](https://www.virtualbox.org/wiki/Downloads).
+  1. Install KVM/libvirt and the vagrant-libvirt plugin on a Fedora host (see "Running on Fedora with KVM" in the repository root README).
   2. Download and install [Vagrant](http://www.vagrantup.com/downloads.html).
   3. [Mac/Linux only] Install [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html).
   4. Run `ansible-galaxy install -r requirements.yml` in this directory to get the required Ansible roles.

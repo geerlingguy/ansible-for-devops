@@ -1,6 +1,6 @@
 # Web Architecture Example - Ansible
 
-This is a simple example of a complete web architecture configuration using Ansible to configure a set of VMs either on local infrastructure using VirtualBox and Vagrant (using the included Vagrantfile), or on a cloud hosting provider (in this case, DigitalOcean).
+This is a simple example of a complete web architecture configuration using Ansible to configure a set of VMs either on local infrastructure using KVM/libvirt and Vagrant (using the included Vagrantfile), or on a cloud hosting provider (in this case, DigitalOcean).
 
 The architecture for the example web application will be:
 
@@ -24,7 +24,7 @@ The architecture for the example web application will be:
     |  192.168.56.5               |     |  192.168.56.6              |
      -----------------------------       ----------------------------
 
-*IP addresses and hostnames in this diagram are modeled after local VirtualBox/Vagrant-based VMs.*
+*IP addresses and hostnames in this diagram are modeled after local KVM/libvirt/Vagrant-based VMs.*
 
 This architecture offers multiple levels of caching and high availability/redundancy on almost all levels, though to keep it simple, there are single points of failure. All persistent data stored in the database is stored in a slave server, and one of the slowest and most constrained parts of the stack (the web servers, in this case running a PHP application through Apache) is easy to scale horizontally, behind Varnish, which is acting as a caching (reverse proxy) layer and load balancer.
 
@@ -36,7 +36,7 @@ Before you can run any of these playbooks, you will need to [install Ansible](ht
 
     $ ansible-galaxy install -r requirements.yml
 
-If you would like to build the infrastructure locally, you will also need to install the latest versions of [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://www.vagrantup.com/downloads.html).
+If you would like to build the infrastructure locally, you will also need to install KVM/libvirt and [Vagrant](https://www.vagrantup.com/downloads.html) on a Fedora host (see "Running on Fedora with KVM" in the repository root README).
 
 ## Build and configure the servers (Local)
 
@@ -45,7 +45,7 @@ To build the VMs and configure them using Ansible, follow these steps (both from
   1. Run `vagrant up`.
   2. Run `ansible-playbook configure.yml -i inventories/vagrant/`.
 
-This guide assumes you already have Vagrant, VirtualBox, and Ansible installed locally.
+This guide assumes you already have Vagrant, KVM/libvirt, and Ansible installed locally.
 
 After everything is booted and configured, visit http://varnish.test/ (if you configured the domain in your hosts file with the line `192.168.56.2  varnish.test`) in a browser, and refresh a few times to see that Varnish, Apache, PHP, Memcached, and MySQL are all working properly!
 

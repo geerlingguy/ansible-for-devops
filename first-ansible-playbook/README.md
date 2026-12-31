@@ -4,9 +4,9 @@ This project spins up a VM and demonstrates a very simple Ansible playbook.
 
 ## Quick Start Guide
 
-### 1 - Install dependencies (VirtualBox, Vagrant, Ansible)
+### 1 - Install dependencies (KVM/libvirt, Vagrant, Ansible)
 
-  1. Download and install [VirtualBox](https://www.virtualbox.org/wiki/Downloads).
+  1. Install KVM/libvirt and the vagrant-libvirt plugin on a Fedora host (see "Running on Fedora with KVM" in the repository root README).
   2. Download and install [Vagrant](http://www.vagrantup.com/downloads.html).
   3. [Mac/Linux only] Install [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html).
 

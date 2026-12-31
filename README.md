@@ -4,9 +4,25 @@
 
 This repository contains Ansible examples developed to support different sections of [Ansible for DevOps](https://www.ansiblefordevops.com/), a book on [Ansible](http://www.ansible.com/) by [Jeff Geerling](https://www.jeffgeerling.com/).
 
-Many examples use Vagrant, VirtualBox, and Ansible to boot and configure VMs on your local workstation.
+Many examples use Vagrant, KVM/libvirt, and Ansible to boot and configure VMs on your local workstation.
 
 Not all playbooks follow all of Ansible's best practices, as they illustrate particular Ansible features in an instructive manner.
+
+## Running on Fedora with KVM
+
+This fork ports every example from VirtualBox to KVM via the `libvirt` Vagrant provider; the guest OS of each example is unchanged (the `Vagrantfile`s now use `generic/*` boxes, which ship a `libvirt` provider, instead of the VirtualBox-only `geerlingguy/*` boxes). Each `Vagrantfile` sets `VAGRANT_DEFAULT_PROVIDER` to `libvirt`, so a plain `vagrant up` works.
+
+On a Fedora host:
+
+```bash
+sudo dnf install -y ansible libvirt qemu-kvm virt-manager vagrant gcc libvirt-devel ruby-devel
+sudo systemctl enable --now libvirtd
+sudo usermod -aG libvirt $USER   # then log out and back in
+vagrant plugin install vagrant-libvirt
+ls -l /dev/kvm                   # confirm hardware virtualization is available
+```
+
+Then `cd` into any example directory and run `vagrant up` (or `vagrant up --provider=libvirt`). Static `private_network` addresses are kept, all attached to a single shared libvirt network named `ansible-for-devops-net` so multi-VM examples can reach each other; remove it with `virsh net-destroy ansible-for-devops-net && virsh net-undefine ansible-for-devops-net` if you need to reset it.
 
 ## Manuscript
 

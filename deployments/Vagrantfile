@@ -1,19 +1,20 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+
 Vagrant.configure(2) do |config|
-  config.vm.box = "geerlingguy/ubuntu2004"
+  config.vm.box = "generic/ubuntu2004"
   config.vm.synced_folder '.', '/vagrant', disabled: true
   config.ssh.insert_key = false
 
-  config.vm.provider "virtualbox" do |v|
-    v.name = "rails-demo"
-    v.memory = 1024
-    v.cpus = 2
+  config.vm.provider :libvirt do |lv|
+    lv.memory = 1024
+    lv.cpus = 2
   end
 
   config.vm.hostname = "rails-demo"
-  config.vm.network "private_network", ip: "192.168.56.7"
+  config.vm.network "private_network", ip: "192.168.56.7", libvirt__network_name: "ansible-for-devops-net"
 
   config.vm.provision "ansible" do |ansible|
     ansible.playbook = "playbooks/main.yml"

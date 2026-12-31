@@ -3,15 +3,17 @@
 
 VAGRANTFILE_API_VERSION = "2"
 
+ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
-  config.vm.box = "geerlingguy/rockylinux8"
+  config.vm.box = "generic/rocky8"
   config.vm.hostname = "nodejs.test"
-  config.vm.network "private_network", ip: "192.168.56.55"
+  config.vm.network "private_network", ip: "192.168.56.55", libvirt__network_name: "ansible-for-devops-net"
   config.ssh.insert_key = false
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
-  config.vm.provider :virtualbox do |v|
-    v.memory = 512
+  config.vm.provider :libvirt do |lv|
+    lv.memory = 512
   end
 
   # Ansible provisioner.

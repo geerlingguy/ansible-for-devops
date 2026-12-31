@@ -14,11 +14,11 @@ This Vagrant profile uses Ansible to configure a local VM with Docker, then it u
 
 ## Getting Started
 
-This README file is inside a folder that contains a `Vagrantfile` (hereafter this folder shall be called the [vagrant_root]), which tells Vagrant how to set up your virtual machine in VirtualBox.
+This README file is inside a folder that contains a `Vagrantfile` (hereafter this folder shall be called the [vagrant_root]), which tells Vagrant how to set up your virtual machine with KVM/libvirt.
 
 To use the vagrant file, you will need to have done the following:
 
-  1. Download and Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+  1. Install KVM/libvirt and the vagrant-libvirt plugin on a Fedora host (see "Running on Fedora with KVM" in the repository root README).
   2. Download and Install [Vagrant](https://www.vagrantup.com/downloads.html)
   3. Install [Ansible](http://docs.ansible.com/ansible/latest/intro_installation.html)
   4. Open a shell prompt (Terminal app on a Mac) and cd into the folder containing the `Vagrantfile`
